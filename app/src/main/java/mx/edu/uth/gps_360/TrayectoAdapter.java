@@ -77,6 +77,23 @@ public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.ViewHo
         return fechaOriginal;
     }
 
+    // Filtra las tarjetas mientras el usuario escribe
+    public void filtrar(String texto) {
+        listaMostrada.clear();
+        String busqueda = texto.toLowerCase().trim();
+
+        if (busqueda.isEmpty()) {
+            listaMostrada.addAll(listaOriginal);
+        } else {
+            for (Trayecto t : listaOriginal) {
+                if (t.getNombre().toLowerCase().contains(busqueda)) {
+                    listaMostrada.add(t);
+                }
+            }
+        }
+        notifyDataSetChanged();
+    }
+
     // Guarda las referencias de los TextView de item_trayecto.xml
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvNombre;

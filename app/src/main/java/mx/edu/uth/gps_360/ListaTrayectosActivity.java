@@ -10,10 +10,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
+
 public class ListaTrayectosActivity extends AppCompatActivity {
 
     private RecyclerView rvTrayectos;
     private TrayectoAdapter adapter;
+    private EditText etBuscar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +45,20 @@ public class ListaTrayectosActivity extends AppCompatActivity {
         });
 
         rvTrayectos.setAdapter(adapter);
+
+        etBuscar = findViewById(R.id.etBuscarTrayecto);
+        etBuscar.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                adapter.filtrar(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
     }
 
     // Datos de ejemplo para probar la lista sin depender aún del servidor
