@@ -14,6 +14,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+import java.util.Collections;
+import java.util.Comparator;
+
 public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.ViewHolder> {
 
     private List<Trayecto> listaOriginal;
@@ -91,6 +94,26 @@ public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.ViewHo
                 }
             }
         }
+        notifyDataSetChanged();
+    }
+
+    // Ordena los trayectos por fecha (más recientes o más antiguos primero)
+    public void ordenarPorFecha(final boolean masRecientePrimero) {
+        Comparator<Trayecto> comparador = new Comparator<Trayecto>() {
+            @Override
+            public int compare(Trayecto t1, Trayecto t2) {
+                String f1 = t1.getFecha() != null ? t1.getFecha() : "";
+                String f2 = t2.getFecha() != null ? t2.getFecha() : "";
+                if (masRecientePrimero) {
+                    return f2.compareTo(f1); // Descendente (más reciente arriba)
+                } else {
+                    return f1.compareTo(f2); // Ascendente (más antiguo arriba)
+                }
+            }
+        };
+
+        Collections.sort(listaOriginal, comparador);
+        Collections.sort(listaMostrada, comparador);
         notifyDataSetChanged();
     }
 

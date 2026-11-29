@@ -21,7 +21,13 @@
         android:inputType="text"
         android:padding="12dp"
         android:layout_marginBottom="10dp" />
-    <!-- Aquí agregaremos el botón de ordenar en la Fase 3 -->
+
+    <Button
+        android:id="@+id/btnOrdenarFecha"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ordenar: Más recientes"
+        android:layout_marginBottom="12dp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvTrayectos"

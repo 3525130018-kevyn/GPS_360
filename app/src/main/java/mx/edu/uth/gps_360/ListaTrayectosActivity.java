@@ -14,11 +14,16 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.widget.EditText;
 
+import android.view.View;
+import android.widget.Button;
+
 public class ListaTrayectosActivity extends AppCompatActivity {
 
     private RecyclerView rvTrayectos;
     private TrayectoAdapter adapter;
     private EditText etBuscar;
+    private Button btnOrdenar;
+    private boolean masRecientePrimero = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +63,25 @@ public class ListaTrayectosActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {}
+        });
+
+        btnOrdenar = findViewById(R.id.btnOrdenarFecha);
+
+        // Ordena automáticamente por más recientes al abrir la pantalla
+        adapter.ordenarPorFecha(masRecientePrimero);
+
+        btnOrdenar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                masRecientePrimero = !masRecientePrimero;
+                adapter.ordenarPorFecha(masRecientePrimero);
+
+                if (masRecientePrimero) {
+                    btnOrdenar.setText("Ordenar: Más recientes");
+                } else {
+                    btnOrdenar.setText("Ordenar: Más antiguos");
+                }
+            }
         });
     }
 
