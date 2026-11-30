@@ -17,6 +17,8 @@ import java.util.Locale;
 import java.util.Collections;
 import java.util.Comparator;
 
+import mx.edu.uth.gps_360.dto.Trayecto;
+
 public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.ViewHolder> {
 
     private List<Trayecto> listaOriginal;
@@ -63,6 +65,15 @@ public class TrayectoAdapter extends RecyclerView.Adapter<TrayectoAdapter.ViewHo
     @Override
     public int getItemCount() {
         return listaMostrada.size();
+    }
+
+    // Este método es el que falta para recibir los datos de Retrofit
+    public void actualizarLista(List<Trayecto> nuevaLista) {
+        this.listaOriginal.clear();
+        this.listaOriginal.addAll(nuevaLista);
+        this.listaMostrada.clear();
+        this.listaMostrada.addAll(nuevaLista);
+        notifyDataSetChanged();
     }
 
     // Convierte "2026-11-29 14:30:00" en "29 nov 2026, 02:30 p. m."

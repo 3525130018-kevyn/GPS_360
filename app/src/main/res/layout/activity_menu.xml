@@ -1,34 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:orientation="vertical"
     android:padding="20dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <TextView
+        android:id="@+id/tvMenuTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Main Menu"
         android:textSize="30sp"
         android:textStyle="bold"/>
 
+    <TextView
+        android:id="@+id/tvNombreUsuario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Bienvenido"
+        android:textSize="18sp"
+        android:layout_marginTop="5dp"
+        android:textColor="#666666"/>
+
     <Button
+        android:id="@+id/btnRoutes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Routes"
+        android:text="Rutas"
         android:layout_marginTop="30dp"/>
 
     <Button
+        android:id="@+id/btnMaps"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Maps"
+        android:text="Capturar"
         android:layout_marginTop="15dp"/>
 
     <Button
+        android:id="@+id/btnProfile"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Profile"
+        android:text="Perfil"
         android:layout_marginTop="15dp"/>
+
+
 
 </LinearLayout>
