@@ -30,4 +30,67 @@
     <color name="map_route_line">#7C3AED</color>
     <color name="map_marker_start">#10B981</color>
     <color name="map_marker_end">#EF4444</color>
+
+    <!-- Varios tipos de azul (ideal para GPS, rutas y navegación) -->
+    <color name="blue_navy">#0F172A</color>
+    <color name="blue_dark">#1E3A8A</color>
+    <color name="blue_primary">#2563EB</color>
+    <color name="blue_electric">#0284C7</color>
+    <color name="blue_sky">#38BDF8</color>
+    <color name="blue_soft">#DBEAFE</color>
+    <color name="blue_ice">#EFF6FF</color>
+
+    <!-- Colores extra útiles para botones, fondos y alertas -->
+    <color name="indigo_deep">#3730A3</color>
+    <color name="cyan_bright">#06B6D4</color>
+    <color name="emerald_ok">#059669</color>
+    <color name="amber_warn">#D97706</color>
+    <color name="rose_alert">#E11D48</color>
+    <color name="slate_dark">#334155</color>
+    <color name="slate_light">#F1F5F9</color>
+
+    <!-- 30 tonos suaves con color (menos blancos) -->
+    <!-- Azules (6) -->
+    <color name="soft_blue_sky">#BAE6FD</color>
+    <color name="soft_blue_powder">#BFDBFE</color>
+    <color name="soft_blue_cornflower">#A5B4FC</color>
+    <color name="soft_blue_periwinkle">#C7D2FE</color>
+    <color name="soft_blue_cerulean">#93C5FD</color>
+    <color name="soft_blue_glacier">#7DD3FC</color>
+
+    <!-- Morados y violetas (4) -->
+    <color name="soft_purple_lavender">#DDD6FE</color>
+    <color name="soft_purple_lilac">#E9D5FF</color>
+    <color name="soft_purple_amethyst">#D8B4FE</color>
+    <color name="soft_purple_iris">#C4B5FD</color>
+
+    <!-- Rosas y magentas (3) -->
+    <color name="soft_pink_rose">#FBCFE8</color>
+    <color name="soft_pink_blossom">#FECDD3</color>
+    <color name="soft_pink_orchid">#F5D0FE</color>
+
+    <!-- Rojos, corales y naranjas (5) -->
+    <color name="soft_red_coral">#FCA5A5</color>
+    <color name="soft_red_salmon">#FDA4AF</color>
+    <color name="soft_orange_peach">#FDBA74</color>
+    <color name="soft_orange_apricot">#FED7AA</color>
+    <color name="soft_orange_melon">#FDE68A</color>
+
+    <!-- Amarillos (3) -->
+    <color name="soft_yellow_butter">#FDE047</color>
+    <color name="soft_yellow_sunbeam">#FEF08A</color>
+    <color name="soft_yellow_ochre">#FCD34D</color>
+
+    <!-- Verdes y mentas (5) -->
+    <color name="soft_green_mint">#86EFAC</color>
+    <color name="soft_green_sage">#A7F3D0</color>
+    <color name="soft_green_lime">#BEF264</color>
+    <color name="soft_teal_aqua">#5EEAD4</color>
+    <color name="soft_cyan_lagoon">#67E8F9</color>
+
+    <!-- Grises y neutros con cuerpo (4) -->
+    <color name="soft_gray_silver">#CBD5E1</color>
+    <color name="soft_gray_pebble">#D6D3D1</color>
+    <color name="soft_gray_stone">#E2E8F0</color>
+    <color name="soft_beige_sand">#E7E5E4</color>
 </resources>

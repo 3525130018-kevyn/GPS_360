@@ -5,13 +5,19 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background_light"
     android:orientation="vertical"
     tools:context=".MapaTrayectoActivity">
 
+    <!-- Encabezado con título y botón eliminar -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:background="@color/surface_card"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp">
 
         <TextView
             android:id="@+id/tvTitulo"
@@ -19,7 +25,9 @@
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
+            android:layout_marginEnd="12dp"
             android:layout_toStartOf="@+id/btnEliminar"
+            android:textColor="@color/text_primary"
             android:textSize="22sp"
             android:textStyle="bold" />
 
@@ -31,23 +39,33 @@
             android:layout_centerVertical="true"
             android:text="Eliminar"
             android:textAllCaps="false"
-            app:backgroundTint="#D32F2F"
-            app:cornerRadius="8dp" />
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            app:backgroundTint="@color/status_danger"
+            app:cornerRadius="10dp" />
     </RelativeLayout>
 
+    <!-- Tarjeta de métricas: Distancia y Duración -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="12dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="4dp">
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="8dp"
+        app:cardBackgroundColor="@color/surface_card"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="3dp"
+        app:strokeColor="@color/divider_gray"
+        app:strokeWidth="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:baselineAligned="false"
             android:orientation="horizontal"
-            android:padding="12dp">
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp">
 
             <!-- Columna Distancia -->
             <LinearLayout
@@ -61,16 +79,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Distancia"
-                    android:textColor="#757575"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvDistancia"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:text="---"
-                    android:textColor="#1565C0"
-                    android:textSize="16sp"
+                    android:textColor="@color/purple_dark"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -79,7 +98,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="4dp"
-                android:background="#DDDDDD" />
+                android:background="@color/divider_gray" />
 
             <!-- Columna Duración -->
             <LinearLayout
@@ -93,16 +112,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Duración"
-                    android:textColor="#757575"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
                 <TextView
                     android:id="@+id/tvDuracion"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:text="---"
-                    android:textColor="#1565C0"
-                    android:textSize="16sp"
+                    android:textColor="@color/teal_accent"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -117,7 +137,7 @@
         android:paddingEnd="16dp"
         android:paddingBottom="8dp"
         android:text="Cargando datos..."
-        android:textColor="#757575"
+        android:textColor="@color/text_secondary"
         android:textSize="12sp"
         android:visibility="gone" />
 
@@ -125,13 +145,14 @@
         android:id="@+id/mapa"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1" />
 
     <ProgressBar
         android:id="@+id/pbMapa"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:indeterminateTint="@color/purple_primary"
         android:visibility="gone" />
 
 </LinearLayout>
