@@ -34,7 +34,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="14dp"
-        android:backgroundTint="@color/purple_container"
+        android:backgroundTint="@color/soft_blue_periwinkle"
         android:paddingLeft="16dp"
         android:paddingRight="16dp"
         android:text="Ordenar: Más recientes"
@@ -60,7 +60,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:indeterminateTint="@color/purple_primary"
+            android:indeterminateTint="@color/soft_yellow_sunbeam"
             android:visibility="gone" />
 
     </FrameLayout>

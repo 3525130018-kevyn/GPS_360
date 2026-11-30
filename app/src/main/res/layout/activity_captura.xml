@@ -1,204 +1,221 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="#F5F7FA">
+    android:background="@color/background_light"
+    android:fillViewport="true">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Captura de Trayecto GPS"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="#1A202C" />
-
-    <TextView
-        android:id="@+id/tvEstadoGps"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Estado: Listo para iniciar"
-        android:textSize="14sp"
-        android:textColor="#718096"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="16dp" />
-
-    <!-- Campo para el nombre del trayecto -->
-    <EditText
-        android:id="@+id/etNombreTrayecto"
+    <LinearLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nombre del trayecto (ej. Casa a Universidad)"
-        android:inputType="textCapSentences"
-        android:padding="14dp"
-        android:background="@android:drawable/edit_text"
-        android:layout_marginBottom="16dp" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <!-- Tarjeta de Cronómetro -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="3dp"
-        android:layout_marginBottom="12dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Captura de Trayecto GPS"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/tvEstadoGps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Estado: Listo para iniciar"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- Campo para el nombre del trayecto -->
+        <EditText
+            android:id="@+id/etNombreTrayecto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_input"
+            android:hint="Nombre del trayecto (ej. Casa a Universidad)"
+            android:inputType="textCapSentences"
+            android:padding="14dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint"
+            android:textSize="15sp" />
+
+        <!-- Tarjeta de Cronómetro -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="@color/surface_card"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="3dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TIEMPO TRANSCURRIDO"
+                    android:textColor="@color/blue_navy"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCronometro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="00:00:00"
+                    android:textColor="@color/blue_electric"
+                    android:textSize="36sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Fila con Distancia y Puntos -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp"
-            android:gravity="center">
+            android:layout_marginBottom="16dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Tarjeta Distancia -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="TIEMPO TRANSCURRIDO"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:textColor="#718096" />
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/surface_card"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
 
-            <TextView
-                android:id="@+id/tvCronometro"
-                android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DISTANCIA"
+                        android:textColor="@color/blue_navy"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDistancia"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="0 m"
+                        android:textColor="@color/teal_accent"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Tarjeta Puntos -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="00:00:00"
-                android:textSize="36sp"
-                android:textStyle="bold"
-                android:textColor="#2B6CB0"
-                android:layout_marginTop="4dp" />
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/surface_card"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PUNTOS GPS"
+                        android:textColor="@color/blue_navy"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPuntos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="0"
+                        android:textColor="@color/purple_primary"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
 
-    <!-- Fila con Distancia y Puntos -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:baselineAligned="false"
-        android:layout_marginBottom="16dp">
-
-        <!-- Tarjeta Distancia -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="0dp"
+        <!-- Coordenadas actuales en vivo -->
+        <TextView
+            android:id="@+id/tvCoordenadas"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="3dp"
-            android:layout_marginEnd="6dp">
+            android:layout_marginBottom="20dp"
+            android:gravity="center"
+            android:text="Latitud: -- | Longitud: --"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:gravity="center">
+        <!-- Botón Iniciar -->
+        <Button
+            android:id="@+id/btnIniciar"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="10dp"
+            android:backgroundTint="@color/status_active"
+            android:text="Iniciar Captura"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="DISTANCIA"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:textColor="#718096" />
+        <!-- Botón Pausar / Reanudar -->
+        <Button
+            android:id="@+id/btnPausar"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginBottom="10dp"
+            android:backgroundTint="@color/status_pause"
+            android:enabled="false"
+            android:text="Pausar"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvDistancia"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="0 m"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:textColor="#2F855A"
-                    android:layout_marginTop="4dp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        <!-- Botón Detener y Finalizar -->
+        <Button
+            android:id="@+id/btnDetener"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:backgroundTint="@color/status_danger"
+            android:enabled="false"
+            android:text="Finalizar Trayecto"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
-        <!-- Tarjeta Puntos -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="3dp"
-            android:layout_marginStart="6dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp"
-                android:gravity="center">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="PUNTOS GPS"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:textColor="#718096" />
-
-                <TextView
-                    android:id="@+id/tvPuntos"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="0"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    android:textColor="#D69E2E"
-                    android:layout_marginTop="4dp" />
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
     </LinearLayout>
 
-    <!-- Coordenadas actuales en vivo -->
-    <TextView
-        android:id="@+id/tvCoordenadas"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Latitud: -- | Longitud: --"
-        android:textSize="13sp"
-        android:textColor="#4A5568"
-        android:gravity="center"
-        android:layout_marginBottom="20dp" />
-
-    <!-- Botón Iniciar -->
-    <Button
-        android:id="@+id/btnIniciar"
-        android:layout_width="match_parent"
-        android:layout_height="54dp"
-        android:text="Iniciar Captura"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:backgroundTint="#38A169"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="10dp" />
-
-    <!-- Botón Pausar / Reanudar -->
-    <Button
-        android:id="@+id/btnPausar"
-        android:layout_width="match_parent"
-        android:layout_height="54dp"
-        android:text="Pausar"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:backgroundTint="#DD6B20"
-        android:textColor="#FFFFFF"
-        android:enabled="false"
-        android:layout_marginBottom="10dp" />
-
-    <!-- Botón Detener y Finalizar -->
-    <Button
-        android:id="@+id/btnDetener"
-        android:layout_width="match_parent"
-        android:layout_height="54dp"
-        android:text="Finalizar Trayecto"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:backgroundTint="#E53E3E"
-        android:textColor="#FFFFFF"
-        android:enabled="false" />
-
-</LinearLayout>
+</ScrollView>
