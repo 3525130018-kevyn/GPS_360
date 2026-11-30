@@ -21,7 +21,7 @@ public class MenuActivity extends AppCompatActivity {
     private String password;
     private String nombre;
 
-    private Button btnRoutes, btnMaps, btnProfile;
+    private Button btnRoutes, btnMaps;
     private android.widget.TextView tvNombreUsuario;
 
     @Override
@@ -69,7 +69,6 @@ public class MenuActivity extends AppCompatActivity {
         // Inicializar los botones del layout existente
         btnRoutes = findViewById(R.id.btnRoutes);
         btnMaps = findViewById(R.id.btnMaps);
-        btnProfile = findViewById(R.id.btnProfile);
 
         // Adaptar la lógica de navegación a los botones
         btnRoutes.setOnClickListener(new View.OnClickListener() {
@@ -91,11 +90,6 @@ public class MenuActivity extends AppCompatActivity {
             }
         });
 
-        btnProfile.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MenuActivity.this, "Perfil de: " + (nombre != null ? nombre : username), Toast.LENGTH_SHORT).show();
-            }
-        });
+
     }
 }
