@@ -19,6 +19,9 @@
         <activity android:name=".activities.LoginActivity" />
         <activity android:name=".activities.WelcomeActivity" />
         <activity
+            android:name=".activities.CapturaActivity"
+            android:exported="false" />
+        <activity
             android:name=".MapaTrayectoActivity"
             android:exported="false" />
         <activity

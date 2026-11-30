@@ -85,11 +85,12 @@ public class MenuActivity extends AppCompatActivity {
         btnMaps.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Aquí podrías agregar la navegación a trayectoActivity si existiera
-                Toast.makeText(MenuActivity.this, "Módulo de Mapas seleccionado", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MenuActivity.this, CapturaActivity.class);
+                intent.putExtra("username", username);
+                intent.putExtra("nombre", nombre);
+                startActivity(intent);
             }
         });
-
 
     }
 }
