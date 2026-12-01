@@ -48,7 +48,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:gravity="center"
-            android:text="Welcome to our platform"
+            android:text="Bienvenido a nuestra plataforma"
             android:textColor="@color/text_secondary"
             android:textSize="18sp" />
 
@@ -59,7 +59,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="36dp"
             android:backgroundTint="@color/blue_electric"
-            android:text="Get Started"
+            android:text="Comenzar"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="16sp"
