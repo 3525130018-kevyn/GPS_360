@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Menú Principal"
+            android:text="Menú Princiapl"
             android:textColor="@color/text_primary"
             android:textSize="28sp"
             android:textStyle="bold" />
