@@ -8,12 +8,12 @@
     android:orientation="vertical"
     android:padding="24dp">
 
-    <!-- Tarjeta central de bienvenida -->
+    <!-- Tarjeta central de bienvenida con mayor elevación -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_card"
-        android:elevation="4dp"
+        android:elevation="8dp"
         android:gravity="center"
         android:orientation="vertical"
         android:padding="32dp">
@@ -23,14 +23,29 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@color/soft_blue_periwinkle"
-            android:paddingLeft="14dp"
-            android:paddingTop="5dp"
-            android:paddingRight="14dp"
-            android:paddingBottom="5dp"
+            android:paddingLeft="16dp"
+            android:paddingTop="6dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="6dp"
             android:text="VERSIÓN 2.0"
             android:textColor="@color/blue_navy"
             android:textSize="12sp"
             android:textStyle="bold" />
+
+        <!-- Contenedor circular con el ícono de la aplicación -->
+        <FrameLayout
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_circle"
+            android:padding="12dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Logo GPS 360"
+                android:src="@mipmap/ic_launcher_round" />
+        </FrameLayout>
 
         <!-- Título principal -->
         <TextView
@@ -39,26 +54,45 @@
             android:layout_marginTop="16dp"
             android:text="GPS 360"
             android:textColor="@color/text_primary"
-            android:textSize="36sp"
+            android:textSize="34sp"
             android:textStyle="bold" />
+
+        <!-- Línea decorativa -->
+        <View
+            android:layout_width="48dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/blue_electric" />
 
         <!-- Subtítulo -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
             android:gravity="center"
             android:text="Bienvenido a nuestra plataforma"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <!-- Descripción secundaria -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Registra, monitorea y gestiona tus recorridos en tiempo real"
             android:textColor="@color/text_secondary"
-            android:textSize="18sp" />
+            android:textSize="14sp" />
 
         <!-- Botón principal -->
         <Button
             android:id="@+id/btnStart"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="36dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="32dp"
             android:backgroundTint="@color/blue_electric"
+            android:elevation="4dp"
             android:text="Comenzar"
             android:textAllCaps="false"
             android:textColor="@color/white"
